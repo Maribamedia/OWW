@@ -268,19 +268,28 @@
       padding: 1.8rem;
       color: white;
     }
-    .video-wrapper {
+
+    /* Side-by-side Video Grid */
+    .video-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 1.5rem;
+    }
+    .video-item {
       position: relative;
       padding-bottom: 56.25%;
-      border-radius: 20px;
+      border-radius: 12px;
       overflow: hidden;
-      margin-top: 1rem;
+      border: 4px solid rgba(255,255,255,0.1);
     }
-    .video-wrapper iframe {
+    .video-item iframe {
       position: absolute;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
+      border: 0;
     }
 
     .cta-strip {
@@ -428,6 +437,10 @@
       .footer-links {
         justify-content: center;
       }
+      /* Stack videos vertically on mobile */
+      .video-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 480px) {
@@ -567,10 +580,21 @@
         <a href="#booking" class="btn-gold">Request District Quote</a>
       </div>
     </div>
+    
+    <!-- Replaced YouTube VSL with Side-by-Side Google Drive VSLs -->
     <div class="video-card" style="margin-top: 56px;">
       <h3 style="color: white;">📹 How the SIMRP works: financing & tax mechanics</h3>
-      <div class="video-wrapper">
-        <iframe src="https://www.youtube.com/embed/9tc5DYgdQHE" title="SIMRP Explained" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      <p style="color: rgba(255,255,255,0.8); margin-bottom: 1rem;">Watch the videos below to see exactly how the financing and tax mechanics work.</p>
+      
+      <div class="video-grid">
+        <!-- Video 1 -->
+        <div class="video-item">
+          <iframe src="https://drive.google.com/file/d/1MG4H3LIQH5nxeB3qmb6hfQL8rqqu9PNo/preview" title="SIMRP Video 1" allow="autoplay" allowfullscreen></iframe>
+        </div>
+        <!-- Video 2 -->
+        <div class="video-item">
+          <iframe src="https://drive.google.com/file/d/1kAWczH5w_lQNqf_5-C8_sr2h27P9xKKy/preview" title="SIMRP Video 2" allow="autoplay" allowfullscreen></iframe>
+        </div>
       </div>
     </div>
   </div>
